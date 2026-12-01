@@ -32,14 +32,26 @@ public record FormFieldDraftPushbutton : IJsonOnDeserialized
     [JsonPropertyName("groupId")]
     public string? GroupId { get; set; }
 
+    [JsonPropertyName("assignment")]
+    public FieldAssignment? Assignment { get; set; }
+
     [JsonPropertyName("purpose")]
     public string? Purpose { get; set; }
+
+    [JsonPropertyName("placeholder")]
+    public string? Placeholder { get; set; }
 
     [JsonPropertyName("actions")]
     public FieldActionsPatch? Actions { get; set; }
 
     [JsonPropertyName("widgets")]
     public IEnumerable<WidgetPlacement>? Widgets { get; set; }
+
+    /// <summary>
+    /// Make the push button an image field: the engine writes Acrobat's import-icon script as each widget's activation action. It needs a widget, and can't go beside a widget's `actions.activate` or `actions.mouseUp`.
+    /// </summary>
+    [JsonPropertyName("takesImage")]
+    public bool? TakesImage { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

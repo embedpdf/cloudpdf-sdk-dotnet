@@ -143,6 +143,9 @@ public record AnnotationDraftWidget : IJsonOnDeserialized
     [JsonPropertyName("checkStyle")]
     public AnnotationDraftWidgetCheckStyle? CheckStyle { get; set; }
 
+    [JsonPropertyName("layout")]
+    public AnnotationDraftWidgetLayout? Layout { get; set; }
+
     [JsonPropertyName("field")]
     public object? Field { get; set; }
 

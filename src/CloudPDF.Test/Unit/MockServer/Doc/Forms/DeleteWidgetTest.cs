@@ -128,7 +128,16 @@ public class DeleteWidgetTest : BaseMockServerTest
                   }
                 },
                 "groupId": "groupId",
+                "assignment": {
+                  "kind": "group",
+                  "groupId": "groupId"
+                },
+                "lockedBy": {
+                  "signatureIndex": 1,
+                  "source": "fieldmdp"
+                },
                 "purpose": "purpose",
+                "placeholder": "placeholder",
                 "createdBy": "createdBy",
                 "createdAt": "2024-01-15T09:30:00.000Z",
                 "filledBy": "filledBy",
@@ -401,7 +410,16 @@ public class DeleteWidgetTest : BaseMockServerTest
                   }
                 },
                 "groupId": "groupId",
+                "assignment": {
+                  "kind": "group",
+                  "groupId": "groupId"
+                },
+                "lockedBy": {
+                  "signatureIndex": 1,
+                  "source": "fieldmdp"
+                },
                 "purpose": "purpose",
+                "placeholder": "placeholder",
                 "createdBy": "createdBy",
                 "createdAt": "2024-01-15T09:30:00.000Z",
                 "filledBy": "filledBy",

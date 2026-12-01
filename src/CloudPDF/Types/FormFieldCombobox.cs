@@ -47,8 +47,17 @@ public record FormFieldCombobox : IJsonOnDeserialized
     [JsonPropertyName("groupId")]
     public string? GroupId { get; set; }
 
+    [JsonPropertyName("assignment")]
+    public required FieldAssignment Assignment { get; set; }
+
+    [JsonPropertyName("lockedBy")]
+    public FieldSignatureLock? LockedBy { get; set; }
+
     [JsonPropertyName("purpose")]
     public string? Purpose { get; set; }
+
+    [JsonPropertyName("placeholder")]
+    public string? Placeholder { get; set; }
 
     [JsonPropertyName("createdBy")]
     public string? CreatedBy { get; set; }

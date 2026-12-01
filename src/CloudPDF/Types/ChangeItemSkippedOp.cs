@@ -32,6 +32,8 @@ public readonly record struct ChangeItemSkippedOp : IStringEnum
 
     public static readonly ChangeItemSkippedOp FormsCopy = new(Values.FormsCopy);
 
+    public static readonly ChangeItemSkippedOp FormsRepeat = new(Values.FormsRepeat);
+
     public static readonly ChangeItemSkippedOp FormsUpdate = new(Values.FormsUpdate);
 
     public static readonly ChangeItemSkippedOp FormsDelete = new(Values.FormsDelete);
@@ -54,6 +56,10 @@ public readonly record struct ChangeItemSkippedOp : IStringEnum
 
     public static readonly ChangeItemSkippedOp FormsSetSignatureAppearance = new(
         Values.FormsSetSignatureAppearance
+    );
+
+    public static readonly ChangeItemSkippedOp FormsSetButtonImage = new(
+        Values.FormsSetButtonImage
     );
 
     public static readonly ChangeItemSkippedOp MetadataUpdate = new(Values.MetadataUpdate);
@@ -218,6 +224,8 @@ public readonly record struct ChangeItemSkippedOp : IStringEnum
 
         public const string FormsCopy = "forms.copy";
 
+        public const string FormsRepeat = "forms.repeat";
+
         public const string FormsUpdate = "forms.update";
 
         public const string FormsDelete = "forms.delete";
@@ -235,6 +243,8 @@ public readonly record struct ChangeItemSkippedOp : IStringEnum
         public const string FormsUpdateWidget = "forms.updateWidget";
 
         public const string FormsSetSignatureAppearance = "forms.setSignatureAppearance";
+
+        public const string FormsSetButtonImage = "forms.setButtonImage";
 
         public const string MetadataUpdate = "metadata.update";
 

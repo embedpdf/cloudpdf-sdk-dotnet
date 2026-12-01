@@ -62,6 +62,9 @@ public record WidgetPlacement : IJsonOnDeserialized
     [JsonPropertyName("checkStyle")]
     public WidgetPlacementCheckStyle? CheckStyle { get; set; }
 
+    [JsonPropertyName("layout")]
+    public WidgetPlacementLayout? Layout { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

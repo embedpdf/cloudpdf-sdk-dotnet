@@ -147,6 +147,9 @@ public record WidgetPatch : IJsonOnDeserialized
     [JsonPropertyName("checkStyle")]
     public WidgetPatchCheckStyle? CheckStyle { get; set; }
 
+    [JsonPropertyName("layout")]
+    public WidgetPatchLayout? Layout { get; set; }
+
     [JsonPropertyName("field")]
     public object? Field { get; set; }
 

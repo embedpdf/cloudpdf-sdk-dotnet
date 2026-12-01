@@ -146,6 +146,9 @@ public record WidgetAnnotation : IJsonOnDeserialized
     [JsonPropertyName("checkStyle")]
     public WidgetAnnotationCheckStyle? CheckStyle { get; set; }
 
+    [JsonPropertyName("layout")]
+    public WidgetAnnotationLayout? Layout { get; set; }
+
     [JsonPropertyName("field")]
     public FormFieldRef? Field { get; set; }
 
