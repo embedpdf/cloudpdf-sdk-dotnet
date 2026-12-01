@@ -32,8 +32,14 @@ public record FormFieldDraftSignature : IJsonOnDeserialized
     [JsonPropertyName("groupId")]
     public string? GroupId { get; set; }
 
+    [JsonPropertyName("assignment")]
+    public FieldAssignment? Assignment { get; set; }
+
     [JsonPropertyName("purpose")]
     public string? Purpose { get; set; }
+
+    [JsonPropertyName("placeholder")]
+    public string? Placeholder { get; set; }
 
     [JsonPropertyName("actions")]
     public FieldActionsPatch? Actions { get; set; }

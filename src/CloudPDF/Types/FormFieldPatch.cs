@@ -33,8 +33,14 @@ public record FormFieldPatch : IJsonOnDeserialized
     [JsonPropertyName("groupId")]
     public string? GroupId { get; set; }
 
+    [JsonPropertyName("assignment")]
+    public FieldAssignment? Assignment { get; set; }
+
     [JsonPropertyName("purpose")]
     public string? Purpose { get; set; }
+
+    [JsonPropertyName("placeholder")]
+    public string? Placeholder { get; set; }
 
     [JsonPropertyName("actions")]
     public FieldActionsPatch? Actions { get; set; }
@@ -74,6 +80,12 @@ public record FormFieldPatch : IJsonOnDeserialized
 
     [JsonPropertyName("format")]
     public FormFieldFormatWritable? Format { get; set; }
+
+    /// <summary>
+    /// A push button's: `true` makes it an image field, writing Acrobat's import-icon script as the activation action of each widget whose press does nothing, and is refused while a widget's press runs another action. `false` takes the script off each widget whose press is exactly it.
+    /// </summary>
+    [JsonPropertyName("takesImage")]
+    public bool? TakesImage { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

@@ -47,8 +47,17 @@ public record FormFieldPushbutton : IJsonOnDeserialized
     [JsonPropertyName("groupId")]
     public string? GroupId { get; set; }
 
+    [JsonPropertyName("assignment")]
+    public required FieldAssignment Assignment { get; set; }
+
+    [JsonPropertyName("lockedBy")]
+    public FieldSignatureLock? LockedBy { get; set; }
+
     [JsonPropertyName("purpose")]
     public string? Purpose { get; set; }
+
+    [JsonPropertyName("placeholder")]
+    public string? Placeholder { get; set; }
 
     [JsonPropertyName("createdBy")]
     public string? CreatedBy { get; set; }
@@ -70,6 +79,15 @@ public record FormFieldPushbutton : IJsonOnDeserialized
 
     [JsonPropertyName("widgets")]
     public IEnumerable<FormWidget> Widgets { get; set; } = new List<FormWidget>();
+
+    [JsonPropertyName("hasImage")]
+    public required bool HasImage { get; set; }
+
+    /// <summary>
+    /// Whether the push button is an image field, which a person fills with a picture: it has a widget, and every widget's press runs Acrobat's import-icon script (`event.target.buttonImportIcon()`) and nothing else.
+    /// </summary>
+    [JsonPropertyName("takesImage")]
+    public required bool TakesImage { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

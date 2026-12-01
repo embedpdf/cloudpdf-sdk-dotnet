@@ -331,6 +331,7 @@ public class UpdateWidgetTest : BaseMockServerTest
                 "textAlign": "left",
                 "caption": "caption",
                 "checkStyle": "check",
+                "layout": "caption",
                 "field": {
                   "kind": "objectNumber",
                   "objectNumber": 1
@@ -546,6 +547,7 @@ public class UpdateWidgetTest : BaseMockServerTest
                     TextAlign = null,
                     Caption = null,
                     CheckStyle = null,
+                    Layout = null,
                     Field = null,
                     FieldKind = null,
                     HasMark = null,
@@ -720,6 +722,7 @@ public class UpdateWidgetTest : BaseMockServerTest
                 "textAlign": "left",
                 "caption": "caption",
                 "checkStyle": "check",
+                "layout": "caption",
                 "field": {
                   "kind": "objectNumber",
                   "objectNumber": 1

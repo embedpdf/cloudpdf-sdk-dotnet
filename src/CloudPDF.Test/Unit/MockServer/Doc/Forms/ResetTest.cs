@@ -121,7 +121,16 @@ public class ResetTest : BaseMockServerTest
                     }
                   },
                   "groupId": "groupId",
+                  "assignment": {
+                    "kind": "group",
+                    "groupId": "groupId"
+                  },
+                  "lockedBy": {
+                    "signatureIndex": 1,
+                    "source": "fieldmdp"
+                  },
                   "purpose": "purpose",
+                  "placeholder": "placeholder",
                   "createdBy": "createdBy",
                   "createdAt": "2024-01-15T09:30:00.000Z",
                   "filledBy": "filledBy",
@@ -273,7 +282,16 @@ public class ResetTest : BaseMockServerTest
                     }
                   },
                   "groupId": "groupId",
+                  "assignment": {
+                    "kind": "group",
+                    "groupId": "groupId"
+                  },
+                  "lockedBy": {
+                    "signatureIndex": 1,
+                    "source": "fieldmdp"
+                  },
                   "purpose": "purpose",
+                  "placeholder": "placeholder",
                   "createdBy": "createdBy",
                   "createdAt": "2024-01-15T09:30:00.000Z",
                   "filledBy": "filledBy",
@@ -635,6 +653,7 @@ public class ResetTest : BaseMockServerTest
                   "textAlign": "left",
                   "caption": "caption",
                   "checkStyle": "check",
+                  "layout": "caption",
                   "field": {
                     "kind": "objectNumber",
                     "objectNumber": 1
@@ -952,6 +971,7 @@ public class ResetTest : BaseMockServerTest
                   "textAlign": "left",
                   "caption": "caption",
                   "checkStyle": "check",
+                  "layout": "caption",
                   "field": {
                     "kind": "objectNumber",
                     "objectNumber": 1
@@ -1151,7 +1171,16 @@ public class ResetTest : BaseMockServerTest
                     "kind": "none"
                   },
                   "groupId": "groupId",
+                  "assignment": {
+                    "kind": "group",
+                    "groupId": "groupId"
+                  },
+                  "lockedBy": {
+                    "signatureIndex": 1,
+                    "source": "fieldmdp"
+                  },
                   "purpose": "purpose",
+                  "placeholder": "placeholder",
                   "createdBy": "createdBy",
                   "createdAt": "2024-01-15T09:30:00.000Z",
                   "filledBy": "filledBy",
@@ -1263,6 +1292,7 @@ public class ResetTest : BaseMockServerTest
                   "textAlign": "left",
                   "caption": "caption",
                   "checkStyle": "check",
+                  "layout": "caption",
                   "field": {
                     "kind": "objectNumber",
                     "objectNumber": 1

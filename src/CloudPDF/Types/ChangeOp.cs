@@ -118,6 +118,15 @@ public record ChangeOp
     }
 
     /// <summary>
+    /// Create an instance of ChangeOp with <see cref="ChangeOp.FormsRepeat"/>.
+    /// </summary>
+    public ChangeOp(ChangeOp.FormsRepeat value)
+    {
+        Type = "forms.repeat";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of ChangeOp with <see cref="ChangeOp.FormsUpdate"/>.
     /// </summary>
     public ChangeOp(ChangeOp.FormsUpdate value)
@@ -195,6 +204,15 @@ public record ChangeOp
     public ChangeOp(ChangeOp.FormsSetSignatureAppearance value)
     {
         Type = "forms.setSignatureAppearance";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of ChangeOp with <see cref="ChangeOp.FormsSetButtonImage"/>.
+    /// </summary>
+    public ChangeOp(ChangeOp.FormsSetButtonImage value)
+    {
+        Type = "forms.setButtonImage";
         Value = value.Value;
     }
 
@@ -400,6 +418,11 @@ public record ChangeOp
     public bool IsFormsCopy => Type == "forms.copy";
 
     /// <summary>
+    /// Returns true if <see cref="Type"/> is "forms.repeat"
+    /// </summary>
+    public bool IsFormsRepeat => Type == "forms.repeat";
+
+    /// <summary>
     /// Returns true if <see cref="Type"/> is "forms.update"
     /// </summary>
     public bool IsFormsUpdate => Type == "forms.update";
@@ -443,6 +466,11 @@ public record ChangeOp
     /// Returns true if <see cref="Type"/> is "forms.setSignatureAppearance"
     /// </summary>
     public bool IsFormsSetSignatureAppearance => Type == "forms.setSignatureAppearance";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "forms.setButtonImage"
+    /// </summary>
+    public bool IsFormsSetButtonImage => Type == "forms.setButtonImage";
 
     /// <summary>
     /// Returns true if <see cref="Type"/> is "metadata.update"
@@ -619,6 +647,15 @@ public record ChangeOp
             : throw new global::System.Exception("ChangeOp.Type is not 'forms.copy'");
 
     /// <summary>
+    /// Returns the value as a <see cref="CloudPDF.ChangeOpFormsRepeat"/> if <see cref="Type"/> is 'forms.repeat', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'forms.repeat'.</exception>
+    public CloudPDF.ChangeOpFormsRepeat AsFormsRepeat() =>
+        IsFormsRepeat
+            ? (CloudPDF.ChangeOpFormsRepeat)Value!
+            : throw new global::System.Exception("ChangeOp.Type is not 'forms.repeat'");
+
+    /// <summary>
     /// Returns the value as a <see cref="CloudPDF.ChangeOpFormsUpdate"/> if <see cref="Type"/> is 'forms.update', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'forms.update'.</exception>
@@ -702,6 +739,15 @@ public record ChangeOp
             : throw new global::System.Exception(
                 "ChangeOp.Type is not 'forms.setSignatureAppearance'"
             );
+
+    /// <summary>
+    /// Returns the value as a <see cref="CloudPDF.ChangeOpFormsSetButtonImage"/> if <see cref="Type"/> is 'forms.setButtonImage', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'forms.setButtonImage'.</exception>
+    public CloudPDF.ChangeOpFormsSetButtonImage AsFormsSetButtonImage() =>
+        IsFormsSetButtonImage
+            ? (CloudPDF.ChangeOpFormsSetButtonImage)Value!
+            : throw new global::System.Exception("ChangeOp.Type is not 'forms.setButtonImage'");
 
     /// <summary>
     /// Returns the value as a <see cref="CloudPDF.ChangeOpMetadataUpdate"/> if <see cref="Type"/> is 'metadata.update', otherwise throws an exception.
@@ -850,6 +896,7 @@ public record ChangeOp
         Func<CloudPDF.ChangeOpFormsReset, T> onFormsReset,
         Func<CloudPDF.ChangeOpFormsCreate, T> onFormsCreate,
         Func<CloudPDF.ChangeOpFormsCopy, T> onFormsCopy,
+        Func<CloudPDF.ChangeOpFormsRepeat, T> onFormsRepeat,
         Func<CloudPDF.ChangeOpFormsUpdate, T> onFormsUpdate,
         Func<CloudPDF.ChangeOpFormsDelete, T> onFormsDelete,
         Func<CloudPDF.ChangeOpFormsAddWidget, T> onFormsAddWidget,
@@ -859,6 +906,7 @@ public record ChangeOp
         Func<CloudPDF.ChangeOpFormsReorderWidgets, T> onFormsReorderWidgets,
         Func<CloudPDF.ChangeOpFormsUpdateWidget, T> onFormsUpdateWidget,
         Func<CloudPDF.ChangeOpFormsSetSignatureAppearance, T> onFormsSetSignatureAppearance,
+        Func<CloudPDF.ChangeOpFormsSetButtonImage, T> onFormsSetButtonImage,
         Func<CloudPDF.ChangeOpMetadataUpdate, T> onMetadataUpdate,
         Func<CloudPDF.ChangeOpMetadataUpdateCustom, T> onMetadataUpdateCustom,
         Func<CloudPDF.ChangeOpOutlineCreate, T> onOutlineCreate,
@@ -890,6 +938,7 @@ public record ChangeOp
             "forms.reset" => onFormsReset(AsFormsReset()),
             "forms.create" => onFormsCreate(AsFormsCreate()),
             "forms.copy" => onFormsCopy(AsFormsCopy()),
+            "forms.repeat" => onFormsRepeat(AsFormsRepeat()),
             "forms.update" => onFormsUpdate(AsFormsUpdate()),
             "forms.delete" => onFormsDelete(AsFormsDelete()),
             "forms.addWidget" => onFormsAddWidget(AsFormsAddWidget()),
@@ -901,6 +950,7 @@ public record ChangeOp
             "forms.setSignatureAppearance" => onFormsSetSignatureAppearance(
                 AsFormsSetSignatureAppearance()
             ),
+            "forms.setButtonImage" => onFormsSetButtonImage(AsFormsSetButtonImage()),
             "metadata.update" => onMetadataUpdate(AsMetadataUpdate()),
             "metadata.updateCustom" => onMetadataUpdateCustom(AsMetadataUpdateCustom()),
             "outline.create" => onOutlineCreate(AsOutlineCreate()),
@@ -932,6 +982,7 @@ public record ChangeOp
         Action<CloudPDF.ChangeOpFormsReset> onFormsReset,
         Action<CloudPDF.ChangeOpFormsCreate> onFormsCreate,
         Action<CloudPDF.ChangeOpFormsCopy> onFormsCopy,
+        Action<CloudPDF.ChangeOpFormsRepeat> onFormsRepeat,
         Action<CloudPDF.ChangeOpFormsUpdate> onFormsUpdate,
         Action<CloudPDF.ChangeOpFormsDelete> onFormsDelete,
         Action<CloudPDF.ChangeOpFormsAddWidget> onFormsAddWidget,
@@ -941,6 +992,7 @@ public record ChangeOp
         Action<CloudPDF.ChangeOpFormsReorderWidgets> onFormsReorderWidgets,
         Action<CloudPDF.ChangeOpFormsUpdateWidget> onFormsUpdateWidget,
         Action<CloudPDF.ChangeOpFormsSetSignatureAppearance> onFormsSetSignatureAppearance,
+        Action<CloudPDF.ChangeOpFormsSetButtonImage> onFormsSetButtonImage,
         Action<CloudPDF.ChangeOpMetadataUpdate> onMetadataUpdate,
         Action<CloudPDF.ChangeOpMetadataUpdateCustom> onMetadataUpdateCustom,
         Action<CloudPDF.ChangeOpOutlineCreate> onOutlineCreate,
@@ -994,6 +1046,9 @@ public record ChangeOp
             case "forms.copy":
                 onFormsCopy(AsFormsCopy());
                 break;
+            case "forms.repeat":
+                onFormsRepeat(AsFormsRepeat());
+                break;
             case "forms.update":
                 onFormsUpdate(AsFormsUpdate());
                 break;
@@ -1020,6 +1075,9 @@ public record ChangeOp
                 break;
             case "forms.setSignatureAppearance":
                 onFormsSetSignatureAppearance(AsFormsSetSignatureAppearance());
+                break;
+            case "forms.setButtonImage":
+                onFormsSetButtonImage(AsFormsSetButtonImage());
                 break;
             case "metadata.update":
                 onMetadataUpdate(AsMetadataUpdate());
@@ -1227,6 +1285,20 @@ public record ChangeOp
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="CloudPDF.ChangeOpFormsRepeat"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsFormsRepeat(out CloudPDF.ChangeOpFormsRepeat? value)
+    {
+        if (Type == "forms.repeat")
+        {
+            value = (CloudPDF.ChangeOpFormsRepeat)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="CloudPDF.ChangeOpFormsUpdate"/> and returns true if successful.
     /// </summary>
     public bool TryAsFormsUpdate(out CloudPDF.ChangeOpFormsUpdate? value)
@@ -1348,6 +1420,20 @@ public record ChangeOp
         if (Type == "forms.setSignatureAppearance")
         {
             value = (CloudPDF.ChangeOpFormsSetSignatureAppearance)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="CloudPDF.ChangeOpFormsSetButtonImage"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsFormsSetButtonImage(out CloudPDF.ChangeOpFormsSetButtonImage? value)
+    {
+        if (Type == "forms.setButtonImage")
+        {
+            value = (CloudPDF.ChangeOpFormsSetButtonImage)Value!;
             return true;
         }
         value = null;
@@ -1588,6 +1674,8 @@ public record ChangeOp
 
     public static implicit operator ChangeOp(ChangeOp.FormsCopy value) => new(value);
 
+    public static implicit operator ChangeOp(ChangeOp.FormsRepeat value) => new(value);
+
     public static implicit operator ChangeOp(ChangeOp.FormsUpdate value) => new(value);
 
     public static implicit operator ChangeOp(ChangeOp.FormsDelete value) => new(value);
@@ -1606,6 +1694,8 @@ public record ChangeOp
 
     public static implicit operator ChangeOp(ChangeOp.FormsSetSignatureAppearance value) =>
         new(value);
+
+    public static implicit operator ChangeOp(ChangeOp.FormsSetButtonImage value) => new(value);
 
     public static implicit operator ChangeOp(ChangeOp.MetadataUpdate value) => new(value);
 
@@ -1739,6 +1829,11 @@ public record ChangeOp
                 "forms.copy" => jsonWithoutDiscriminator.Deserialize<CloudPDF.ChangeOpFormsCopy?>(
                     options
                 ) ?? throw new JsonException("Failed to deserialize CloudPDF.ChangeOpFormsCopy"),
+                "forms.repeat" =>
+                    jsonWithoutDiscriminator.Deserialize<CloudPDF.ChangeOpFormsRepeat?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize CloudPDF.ChangeOpFormsRepeat"
+                        ),
                 "forms.update" =>
                     jsonWithoutDiscriminator.Deserialize<CloudPDF.ChangeOpFormsUpdate?>(options)
                         ?? throw new JsonException(
@@ -1795,6 +1890,13 @@ public record ChangeOp
                     )
                         ?? throw new JsonException(
                             "Failed to deserialize CloudPDF.ChangeOpFormsSetSignatureAppearance"
+                        ),
+                "forms.setButtonImage" =>
+                    jsonWithoutDiscriminator.Deserialize<CloudPDF.ChangeOpFormsSetButtonImage?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize CloudPDF.ChangeOpFormsSetButtonImage"
                         ),
                 "metadata.update" =>
                     jsonWithoutDiscriminator.Deserialize<CloudPDF.ChangeOpMetadataUpdate?>(options)
@@ -1905,6 +2007,7 @@ public record ChangeOp
                     "forms.reset" => JsonSerializer.SerializeToNode(value.Value, options),
                     "forms.create" => JsonSerializer.SerializeToNode(value.Value, options),
                     "forms.copy" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "forms.repeat" => JsonSerializer.SerializeToNode(value.Value, options),
                     "forms.update" => JsonSerializer.SerializeToNode(value.Value, options),
                     "forms.delete" => JsonSerializer.SerializeToNode(value.Value, options),
                     "forms.addWidget" => JsonSerializer.SerializeToNode(value.Value, options),
@@ -1920,6 +2023,7 @@ public record ChangeOp
                         value.Value,
                         options
                     ),
+                    "forms.setButtonImage" => JsonSerializer.SerializeToNode(value.Value, options),
                     "metadata.update" => JsonSerializer.SerializeToNode(value.Value, options),
                     "metadata.updateCustom" => JsonSerializer.SerializeToNode(value.Value, options),
                     "outline.create" => JsonSerializer.SerializeToNode(value.Value, options),
@@ -2181,6 +2285,25 @@ public record ChangeOp
     }
 
     /// <summary>
+    /// Discriminated union type for forms.repeat
+    /// </summary>
+    [Serializable]
+    public struct FormsRepeat
+    {
+        public FormsRepeat(CloudPDF.ChangeOpFormsRepeat value)
+        {
+            Value = value;
+        }
+
+        internal CloudPDF.ChangeOpFormsRepeat Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator ChangeOp.FormsRepeat(CloudPDF.ChangeOpFormsRepeat value) =>
+            new(value);
+    }
+
+    /// <summary>
     /// Discriminated union type for forms.update
     /// </summary>
     [Serializable]
@@ -2355,6 +2478,26 @@ public record ChangeOp
 
         public static implicit operator ChangeOp.FormsSetSignatureAppearance(
             CloudPDF.ChangeOpFormsSetSignatureAppearance value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for forms.setButtonImage
+    /// </summary>
+    [Serializable]
+    public struct FormsSetButtonImage
+    {
+        public FormsSetButtonImage(CloudPDF.ChangeOpFormsSetButtonImage value)
+        {
+            Value = value;
+        }
+
+        internal CloudPDF.ChangeOpFormsSetButtonImage Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator ChangeOp.FormsSetButtonImage(
+            CloudPDF.ChangeOpFormsSetButtonImage value
         ) => new(value);
     }
 

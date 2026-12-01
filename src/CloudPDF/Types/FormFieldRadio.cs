@@ -47,8 +47,17 @@ public record FormFieldRadio : IJsonOnDeserialized
     [JsonPropertyName("groupId")]
     public string? GroupId { get; set; }
 
+    [JsonPropertyName("assignment")]
+    public required FieldAssignment Assignment { get; set; }
+
+    [JsonPropertyName("lockedBy")]
+    public FieldSignatureLock? LockedBy { get; set; }
+
     [JsonPropertyName("purpose")]
     public string? Purpose { get; set; }
+
+    [JsonPropertyName("placeholder")]
+    public string? Placeholder { get; set; }
 
     [JsonPropertyName("createdBy")]
     public string? CreatedBy { get; set; }
@@ -80,6 +89,12 @@ public record FormFieldRadio : IJsonOnDeserialized
 
     [JsonPropertyName("noToggleToOff")]
     public required bool NoToggleToOff { get; set; }
+
+    /// <summary>
+    /// Whether the field names its widgets' values in a list (`/Opt`), as Acrobat does for values that repeat or aren't plain names: each widget's `exportValue` is then the list's entry at its place, and its `onState` only a key.
+    /// </summary>
+    [JsonPropertyName("hasValuesList")]
+    public required bool HasValuesList { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
