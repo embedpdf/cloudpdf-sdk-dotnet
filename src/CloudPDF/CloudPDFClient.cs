@@ -33,7 +33,7 @@ public partial class CloudPDFClient : ICloudPDFClient
             new Dictionary<string, string>()
             {
                 { "Authorization", $"Bearer {token}" },
-                { "EmbedPDF-Version", "3.5" },
+                { "EmbedPDF-Version", "3.6" },
             }
         );
         foreach (var header in authHeaders)
