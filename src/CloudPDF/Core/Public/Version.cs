@@ -3,5 +3,5 @@ namespace CloudPDF;
 [Serializable]
 internal class Version
 {
-    public const string Current = "3.10.0";
+    public const string Current = "3.11.0";
 }
